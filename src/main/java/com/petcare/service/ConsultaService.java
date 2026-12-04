@@ -1,4 +1,3 @@
-
 package com.petcare.service;
 
 import com.petcare.infra.ConsultaNotFoundException;
