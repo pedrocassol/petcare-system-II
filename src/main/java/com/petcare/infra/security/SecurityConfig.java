@@ -29,7 +29,12 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/login").permitAll()
+                        .requestMatchers(
+                                "/login",
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**",
+                                "/swagger-ui.html"
+                        ).permitAll()
                         .requestMatchers("/usuarios", "/usuarios/**").hasAuthority("ROLE_ADMIN")
                         .requestMatchers("/proprietarios/**", "/pets/**", "/consultas/**")
                         .hasAnyAuthority("ROLE_ADMIN", "ROLE_FUNCIONARIO")
